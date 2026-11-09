@@ -38,7 +38,7 @@ jobs:
 
     steps:
       - name: Checking out code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Looking for all individual tests
         id: individual-tests
@@ -98,7 +98,7 @@ jobs:
           coverage: none
 
       - name: Checking out code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Download individual test files
         uses: actions/download-artifact@v8
