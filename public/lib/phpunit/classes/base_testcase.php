@@ -24,7 +24,6 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use PHPUnit\Framework\Attributes\After;
 use PHPUnit\Framework\MockObject\Rule\InvocationOrder;
 use PHPUnit\Framework\TestCase;
 
@@ -40,15 +39,6 @@ use PHPUnit\Framework\TestCase;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 abstract class base_testcase extends PHPUnit\Framework\TestCase {
-    /** @var resource|null Temporary file that captures error_log() output once expectErrorLog() is called. */
-    private $errorlogcapture = null;
-
-    /** @var string|false The error_log setting to restore when the test finishes. */
-    private string|false $previouserrorlog = false;
-
-    /** @var string|null The captured error_log() output, waiting to be checked once the test has finished. */
-    private ?string $capturederrorlog = null;
-
     // phpcs:disable
     // Following code is legacy code from phpunit to support assertTag
     // and assertNotTag.
@@ -765,80 +755,5 @@ abstract class base_testcase extends PHPUnit\Framework\TestCase {
         }
 
         require_once($fullpath);
-    }
-
-    /**
-     * Expect the test to write to the PHP error log.
-     *
-     * Anything written with error_log() after this call is captured in a temporary file instead of the
-     * configured error log, and the test fails if nothing was written.
-     *
-     * This mirrors TestCase::expectErrorLog() from PHPUnit 12, which Moodle uses from 6.0 onwards, so
-     * that the same test code works on every supported branch.
-     */
-    protected function expectErrorLog(): void { // phpcs:ignore moodle.NamingConventions.ValidFunctionName.LowercaseMethod
-        if ($this->errorlogcapture !== null) {
-            return;
-        }
-
-        $capture = tmpfile();
-        if ($capture === false) {
-            throw new \coding_exception('Unable to create a temporary file to capture the error log');
-        }
-
-        $this->errorlogcapture = $capture;
-        $this->previouserrorlog = ini_set('error_log', stream_get_meta_data($capture)['uri']);
-    }
-
-    /**
-     * Stop capturing the error log and restore the previous error_log setting.
-     *
-     * This runs before every other after-test hook, so that the setting is restored even if one of them
-     * throws. It must never throw itself.
-     */
-    #[After(priority: PHP_INT_MAX)]
-    final protected function stop_error_log_capture(): void {
-        if ($this->errorlogcapture === null) {
-            return;
-        }
-
-        $capture = $this->errorlogcapture;
-        $this->errorlogcapture = null;
-
-        if ($this->previouserrorlog !== false) {
-            ini_set('error_log', $this->previouserrorlog);
-        }
-        $this->previouserrorlog = false;
-
-        $output = stream_get_contents($capture, null, 0);
-        fclose($capture);
-
-        $this->capturederrorlog = $output === false ? '' : $output;
-    }
-
-    /**
-     * Check that something was written to the error log, if the test called expectErrorLog().
-     *
-     * This runs after Moodle's own after-test hooks, so a failed check cannot stop them from running.
-     * The check is skipped when the test has already failed or been skipped, so that the original
-     * outcome is reported.
-     */
-    #[After]
-    final protected function verify_expected_error_log(): void {
-        $this->stop_error_log_capture();
-
-        if ($this->capturederrorlog === null) {
-            return;
-        }
-
-        $output = $this->capturederrorlog;
-        $this->capturederrorlog = null;
-
-        $status = $this->status();
-        if ($status->isFailure() || $status->isError() || $status->isSkipped() || $status->isIncomplete()) {
-            return;
-        }
-
-        $this->assertNotEmpty($output, 'error_log() was not called');
     }
 }
