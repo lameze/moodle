@@ -298,6 +298,8 @@ final class cron_test extends \advanced_testcase {
     public function test_run_failed_adhoc_tasks(): void {
         global $DB;
         $this->resetAfterTest();
+        // See test_run_inner_adhoc_task_routes_to_delayed_when_soft_retry_set for explanation.
+        $this->preventResetByRollback();
 
         require_once(__DIR__ . '/fixtures/task_fixtures.php');
 
