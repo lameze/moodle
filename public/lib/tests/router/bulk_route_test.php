@@ -94,6 +94,9 @@ final class bulk_route_test extends route_testcase {
      * Ensure that prologue and epilogue have no impact in a batch response.
      */
     public function test_prologue_epilogue_ignored(): void {
+        // The deprecated template API routes log a deprecation notice.
+        $this->expectErrorLog();
+
         // We need some valid requests to test the prologue.
         $this->add_class_routes_to_route_loader(\core\route\api\templates::class);
         $app = $this->get_app();
