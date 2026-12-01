@@ -345,49 +345,55 @@ final class formslib_test extends \advanced_testcase {
     public function test_settype_debugging_group(): void {
         $mform = new formslib_settype_debugging_group();
         $this->assertDebuggingCalled("Did you remember to call setType() for 'groupel1'? Defaulting to PARAM_RAW cleaning.");
-        $this->expectOutputRegex('/<input[^>]*type="text[^>]*name="groupel1"/');
-        $this->expectOutputRegex('/<input[^>]*type="text[^>]*name="groupel2"/');
         $mform->display();
+        $output = $this->getActualOutputForAssertion();
+        $this->assertMatchesRegularExpression('/<input[^>]*type="text[^>]*name="groupel1"/', $output);
+        $this->assertMatchesRegularExpression('/<input[^>]*type="text[^>]*name="groupel2"/', $output);
     }
 
     public function test_settype_debugging_namedgroup(): void {
         $mform = new formslib_settype_debugging_namedgroup();
         $this->assertDebuggingCalled("Did you remember to call setType() for 'namedgroup[groupel1]'? Defaulting to PARAM_RAW cleaning.");
-        $this->expectOutputRegex('/<input[^>]*type="text[^>]*name="namedgroup\[groupel1\]"/');
-        $this->expectOutputRegex('/<input[^>]*type="text[^>]*name="namedgroup\[groupel2\]"/');
         $mform->display();
+        $output = $this->getActualOutputForAssertion();
+        $this->assertMatchesRegularExpression('/<input[^>]*type="text[^>]*name="namedgroup\[groupel1\]"/', $output);
+        $this->assertMatchesRegularExpression('/<input[^>]*type="text[^>]*name="namedgroup\[groupel2\]"/', $output);
     }
 
     public function test_settype_debugging_funky_name(): void {
         $mform = new formslib_settype_debugging_funky_name();
         $this->assertDebuggingCalled("Did you remember to call setType() for 'blah[foo][bar][1]'? Defaulting to PARAM_RAW cleaning.");
-        $this->expectOutputRegex('/<input[^>]*type="text[^>]*name="blah\[foo\]\[bar\]\[0\]"/');
-        $this->expectOutputRegex('/<input[^>]*type="text[^>]*name="blah\[foo\]\[bar\]\[1\]"/');
         $mform->display();
+        $output = $this->getActualOutputForAssertion();
+        $this->assertMatchesRegularExpression('/<input[^>]*type="text[^>]*name="blah\[foo\]\[bar\]\[0\]"/', $output);
+        $this->assertMatchesRegularExpression('/<input[^>]*type="text[^>]*name="blah\[foo\]\[bar\]\[1\]"/', $output);
     }
 
     public function test_settype_debugging_type_inheritance(): void {
         $mform = new formslib_settype_debugging_type_inheritance();
-        $this->expectOutputRegex('/<input[^>]*type="text[^>]*name="blah\[foo\]\[bar\]\[0\]"/');
-        $this->expectOutputRegex('/<input[^>]*type="text[^>]*name="blah\[bar\]\[foo\]\[1\]"/');
-        $this->expectOutputRegex('/<input[^>]*type="text[^>]*name="blah\[any\]\[other\]\[2\]"/');
         $mform->display();
+        $output = $this->getActualOutputForAssertion();
+        $this->assertMatchesRegularExpression('/<input[^>]*type="text[^>]*name="blah\[foo\]\[bar\]\[0\]"/', $output);
+        $this->assertMatchesRegularExpression('/<input[^>]*type="text[^>]*name="blah\[bar\]\[foo\]\[1\]"/', $output);
+        $this->assertMatchesRegularExpression('/<input[^>]*type="text[^>]*name="blah\[any\]\[other\]\[2\]"/', $output);
     }
 
     public function test_settype_debugging_type_group_in_repeat(): void {
         $mform = new formslib_settype_debugging_type_group_in_repeat();
         $this->assertDebuggingCalled("Did you remember to call setType() for 'test2[0]'? Defaulting to PARAM_RAW cleaning.");
-        $this->expectOutputRegex('/<input[^>]*type="text[^>]*name="test1\[0\]"/');
-        $this->expectOutputRegex('/<input[^>]*type="text[^>]*name="test2\[0\]"/');
         $mform->display();
+        $output = $this->getActualOutputForAssertion();
+        $this->assertMatchesRegularExpression('/<input[^>]*type="text[^>]*name="test1\[0\]"/', $output);
+        $this->assertMatchesRegularExpression('/<input[^>]*type="text[^>]*name="test2\[0\]"/', $output);
     }
 
     public function test_settype_debugging_type_namedgroup_in_repeat(): void {
         $mform = new formslib_settype_debugging_type_namedgroup_in_repeat();
         $this->assertDebuggingCalled("Did you remember to call setType() for 'namedgroup[0][test2]'? Defaulting to PARAM_RAW cleaning.");
-        $this->expectOutputRegex('/<input[^>]*type="text[^>]*name="namedgroup\[0\]\[test1\]"/');
-        $this->expectOutputRegex('/<input[^>]*type="text[^>]*name="namedgroup\[0\]\[test2\]"/');
         $mform->display();
+        $output = $this->getActualOutputForAssertion();
+        $this->assertMatchesRegularExpression('/<input[^>]*type="text[^>]*name="namedgroup\[0\]\[test1\]"/', $output);
+        $this->assertMatchesRegularExpression('/<input[^>]*type="text[^>]*name="namedgroup\[0\]\[test2\]"/', $output);
     }
 
     public function test_type_cleaning(): void {

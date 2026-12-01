@@ -37,7 +37,6 @@ require_once($CFG->dirroot . '/question/editlib.php');
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\qformat_xml::class)]
 #[\PHPUnit\Framework\Attributes\CoversMethod(\qformat_default::class, 'importprocess')]
-#[\PHPUnit\Framework\Attributes\CoversMethod(\qformat_default::class, 'importprocess')]
 final class qformat_xml_import_export_test extends advanced_testcase {
     /** @var stdClass mod_qbank instance */
     private stdClass $qbank;

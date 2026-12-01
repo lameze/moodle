@@ -34,7 +34,6 @@ final class coursecat_test extends \advanced_testcase {
     /**
      * Tests legacy class name.
      */
-    #[\PHPUnit\Framework\Attributes\CoversNothing]
     public function test_legacy_classname(): void {
         $category = \core_course_category::get_default();
         $context = \context_coursecat::instance($category->id);
@@ -66,7 +65,6 @@ final class coursecat_test extends \advanced_testcase {
     /**
      * Tests levels.
      */
-    #[\PHPUnit\Framework\Attributes\CoversNothing]
     public function test_level(): void {
         $this->assertSame(40, coursecat::LEVEL);
         $this->assertSame(CONTEXT_COURSECAT, coursecat::LEVEL);

@@ -24,7 +24,6 @@ namespace core;
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\core\formatting::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\core\formatting::class)]
 final class formatting_test extends \advanced_testcase {
     public function test_format_string_striptags_cfg(): void {
         global $CFG;

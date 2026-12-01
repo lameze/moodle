@@ -36,7 +36,6 @@ use mod_bigbluebuttonbn\test\testcase_helper_trait;
  * @author    Jesus Federico  (jesus [at] blindsidenetworks [dt] com)
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\mod_bigbluebuttonbn\meeting::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_bigbluebuttonbn\meeting::class)]
 final class meeting_test extends \advanced_testcase {
     use testcase_helper_trait;
 

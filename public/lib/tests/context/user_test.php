@@ -34,7 +34,6 @@ final class user_test extends \advanced_testcase {
     /**
      * Tests legacy class.
      */
-    #[\PHPUnit\Framework\Attributes\CoversNothing]
     public function test_legacy_classname(): void {
         $admin = get_admin();
         $context = \context_user::instance($admin->id);
@@ -66,7 +65,6 @@ final class user_test extends \advanced_testcase {
     /**
      * Tests context level.
      */
-    #[\PHPUnit\Framework\Attributes\CoversNothing]
     public function test_level(): void {
         $this->assertSame(30, user::LEVEL);
         $this->assertSame(CONTEXT_USER, user::LEVEL);

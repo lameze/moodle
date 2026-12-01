@@ -98,7 +98,6 @@ defined('MOODLE_INTERNAL') || die();
 #[\PHPUnit\Framework\Attributes\CoversMethod(\context_block::class, 'get_capabilities')]
 #[\PHPUnit\Framework\Attributes\CoversMethod(\context_user::class, 'get_capabilities')]
 #[\PHPUnit\Framework\Attributes\CoversFunction('update_capabilities')]
-#[\PHPUnit\Framework\Attributes\CoversFunction('update_capabilities')]
 #[\PHPUnit\Framework\Attributes\CoversFunction('reset_role_capabilities')]
 #[\PHPUnit\Framework\Attributes\CoversFunction('count_role_users')]
 #[\PHPUnit\Framework\Attributes\CoversFunction('get_profile_roles')]

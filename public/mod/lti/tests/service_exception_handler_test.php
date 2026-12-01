@@ -33,11 +33,12 @@ final class service_exception_handler_test extends \advanced_testcase {
         $handler->set_message_type('testRequest');
         $handler->handle(new \Exception('Error happened'));
 
-        $this->expectOutputRegex('/imsx_codeMajor>failure/');
-        $this->expectOutputRegex('/imsx_description>Error happened/');
-        $this->expectOutputRegex('/imsx_messageRefIdentifier>123/');
-        $this->expectOutputRegex('/imsx_operationRefIdentifier>testRequest/');
-        $this->expectOutputRegex('/imsx_POXBody><testResponse/');
+        $output = $this->getActualOutputForAssertion();
+        $this->assertMatchesRegularExpression('/imsx_codeMajor>failure/', $output);
+        $this->assertMatchesRegularExpression('/imsx_description>Error happened/', $output);
+        $this->assertMatchesRegularExpression('/imsx_messageRefIdentifier>123/', $output);
+        $this->assertMatchesRegularExpression('/imsx_operationRefIdentifier>testRequest/', $output);
+        $this->assertMatchesRegularExpression('/imsx_POXBody><testResponse/', $output);
     }
 
     /**
@@ -47,11 +48,12 @@ final class service_exception_handler_test extends \advanced_testcase {
         $handler = new service_exception_handler(false);
         $handler->handle(new \Exception('Error happened'));
 
-        $this->expectOutputRegex('/imsx_codeMajor>failure/');
-        $this->expectOutputRegex('/imsx_description>Error happened/');
-        $this->expectOutputRegex('/imsx_messageRefIdentifier\/>/');
-        $this->expectOutputRegex('/imsx_operationRefIdentifier>unknownRequest/');
-        $this->expectOutputRegex('/imsx_POXBody><unknownResponse/');
+        $output = $this->getActualOutputForAssertion();
+        $this->assertMatchesRegularExpression('/imsx_codeMajor>failure/', $output);
+        $this->assertMatchesRegularExpression('/imsx_description>Error happened/', $output);
+        $this->assertMatchesRegularExpression('/imsx_messageRefIdentifier\/>/', $output);
+        $this->assertMatchesRegularExpression('/imsx_operationRefIdentifier>unknownRequest/', $output);
+        $this->assertMatchesRegularExpression('/imsx_POXBody><unknownResponse/', $output);
     }
 
     /**

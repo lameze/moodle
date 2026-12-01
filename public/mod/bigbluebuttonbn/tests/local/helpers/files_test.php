@@ -42,7 +42,6 @@ use stored_file;
  * @author    Laurent David (laurent@call-learning.fr)
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\mod_bigbluebuttonbn\local\helpers\files::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_bigbluebuttonbn\local\helpers\files::class)]
 final class files_test extends \advanced_testcase {
     use testcase_helper_trait;
 

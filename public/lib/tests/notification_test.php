@@ -71,18 +71,20 @@ final class notification_test extends \advanced_testcase {
 
         $PAGE->set_state(\moodle_page::STATE_IN_BODY);
         \core\notification::add('Example in body', \core\notification::INFO);
-        $this->expectOutputRegex('/Example in body/');
         $this->assertCount(2, $SESSION->notifications);
 
         $PAGE->set_state(\moodle_page::STATE_DONE);
         \core\notification::add('Example after page', \core\notification::INFO);
         $this->assertCount(2, $SESSION->notifications);
-        $this->expectOutputRegex('/Example after page/');
 
         \core\session\manager::write_close();
         \core\notification::add('Example after write_close', \core\notification::INFO);
         $this->assertCount(2, $SESSION->notifications);
-        $this->expectOutputRegex('/Example after write_close/');
+
+        $output = $this->getActualOutputForAssertion();
+        $this->assertMatchesRegularExpression('/Example in body/', $output);
+        $this->assertMatchesRegularExpression('/Example after page/', $output);
+        $this->assertMatchesRegularExpression('/Example after write_close/', $output);
 
         // Simulate shutdown handler which calls fetch.
         $this->assertCount(2, \core\notification::fetch());

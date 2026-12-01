@@ -98,7 +98,6 @@ final class cleanup_duplicate_subquestions_test extends \advanced_testcase {
         $duplicatedsubquestions = $this->generate_duplicated_subquestions();
 
         foreach ($duplicatedsubquestions as $subquestion) {
-            $this->expectOutputRegex("~{$subquestion->stamp}~");
             $this->assertTrue($DB->record_exists('question', ['id' => $subquestion->id]));
             $this->assertTrue($DB->record_exists('question', ['id' => $subquestion->parent]));
             $this->assertTrue($DB->record_exists('question', ['id' => $subquestion->duplicate->question->id]));
@@ -108,8 +107,11 @@ final class cleanup_duplicate_subquestions_test extends \advanced_testcase {
             );
         }
 
-        $this->expectOutputRegex('~Found 2 subquestions with duplicates~');
         $task->execute();
+
+        $output = $this->getActualOutputForAssertion();
+        $this->assertStringContainsString('Found 2 subquestions with duplicates', $output);
+        $this->assertSame(2, substr_count($output, 'Deleting 1 duplicates:'));
 
         // The non-duplicated questions should not have been touched.
         $this->assertTrue($DB->record_exists('question', ['id' => $normalquestion->id]));
@@ -149,7 +151,6 @@ final class cleanup_duplicate_subquestions_test extends \advanced_testcase {
         quiz_add_quiz_question($firstsubquestion->duplicate->question->id, $quiz);
 
         foreach ($duplicatedsubquestions as $subquestion) {
-            $this->expectOutputRegex("~{$subquestion->stamp}~");
             $this->assertTrue($DB->record_exists('question', ['id' => $subquestion->id]));
             $this->assertTrue($DB->record_exists('question', ['id' => $subquestion->parent]));
             $this->assertTrue($DB->record_exists('question', ['id' => $subquestion->duplicate->question->id]));
@@ -159,8 +160,11 @@ final class cleanup_duplicate_subquestions_test extends \advanced_testcase {
             );
         }
 
-        $this->expectOutputRegex('~Found 2 subquestions with duplicates~');
         $task->execute();
+
+        $output = $this->getActualOutputForAssertion();
+        $this->assertStringContainsString('Found 2 subquestions with duplicates', $output);
+        $this->assertSame(2, substr_count($output, 'Deleting 1 duplicates:'));
 
         // The subquestion duplicate which was added to the quiz has not been deleted.
         $this->assertTrue($DB->record_exists('question', ['id' => $firstsubquestion->id]));
@@ -198,7 +202,6 @@ final class cleanup_duplicate_subquestions_test extends \advanced_testcase {
         quiz_add_quiz_question($firstsubquestion->parent, $quiz);
 
         foreach ($duplicatedsubquestions as $subquestion) {
-            $this->expectOutputRegex("~{$subquestion->stamp}~");
             $this->assertTrue($DB->record_exists('question', ['id' => $subquestion->id]));
             $this->assertTrue($DB->record_exists('question', ['id' => $subquestion->parent]));
             $this->assertTrue($DB->record_exists('question', ['id' => $subquestion->duplicate->question->id]));
@@ -208,8 +211,11 @@ final class cleanup_duplicate_subquestions_test extends \advanced_testcase {
             );
         }
 
-        $this->expectOutputRegex('~Found 2 subquestions with duplicates~');
         $task->execute();
+
+        $output = $this->getActualOutputForAssertion();
+        $this->assertStringContainsString('Found 2 subquestions with duplicates', $output);
+        $this->assertSame(2, substr_count($output, 'Deleting 1 duplicates:'));
 
         // The duplicated questions should have the duplicates deleted, but the originals intact.
         foreach ($duplicatedsubquestions as $subquestion) {
@@ -237,12 +243,7 @@ final class cleanup_duplicate_subquestions_test extends \advanced_testcase {
         $duplicatedsubquestions1 = array_values($this->generate_duplicated_subquestions());
         $duplicatedsubquestions2 = array_values($this->generate_duplicated_subquestions());
 
-        $this->expectOutputRegex("~((?!Did you remember to make the first column something unique).)*$~");
-
         foreach ($duplicatedsubquestions1 as $key => $subquestion) {
-            $this->expectOutputRegex("~{$subquestion->stamp}~");
-            $this->expectOutputRegex("~((?!{$duplicatedsubquestions2[$key]->stamp}).)*$~");
-
             $this->assertTrue($DB->record_exists('question', ['id' => $subquestion->id]));
             $this->assertTrue($DB->record_exists('question', ['id' => $subquestion->parent]));
             $this->assertTrue($DB->record_exists('question', ['id' => $subquestion->duplicate->question->id]));
@@ -279,8 +280,12 @@ final class cleanup_duplicate_subquestions_test extends \advanced_testcase {
             );
         }
 
-        $this->expectOutputRegex('~Found 4 subquestions with duplicates~');
         $task->execute();
+
+        $output = $this->getActualOutputForAssertion();
+        $this->assertStringContainsString('Found 4 subquestions with duplicates', $output);
+        $this->assertStringNotContainsString('Did you remember to make the first column something unique', $output);
+        $this->assertSame(4, substr_count($output, 'Deleting 1 duplicates:'));
 
         // The non-duplicated questions should not have been touched.
         $this->assertTrue($DB->record_exists('question', ['id' => $normalquestion->id]));

@@ -31,7 +31,6 @@ use GuzzleHttp\Psr7\Uri;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\core\http_client::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\core\http_client::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\core\local\guzzle\check_request::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\core\local\guzzle\redirect_middleware::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\core\local\guzzle\cache_item::class)]

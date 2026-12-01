@@ -283,7 +283,6 @@ final class markerallocation_test extends \advanced_testcase {
     /**
      * Create all the needed elements to test the difference between both functions.
      */
-    #[\PHPUnit\Framework\Attributes\CoversNothing]
     public function test_markerusers(): void {
         $this->setup_data();
 
