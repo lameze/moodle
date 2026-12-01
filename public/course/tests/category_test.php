@@ -1404,7 +1404,6 @@ final class category_test extends \advanced_testcase {
     /**
      * This test ensures that the filter context list is populated by the correct filter contexts from make_category_list.
      */
-    #[\PHPUnit\Framework\Attributes\CoversNothing]
     public function test_make_category_list_context(): void {
         global $DB;
         // Ensure that the category list is empty.

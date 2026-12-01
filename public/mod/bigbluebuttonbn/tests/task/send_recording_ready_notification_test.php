@@ -26,7 +26,6 @@ use advanced_testcase;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\mod_bigbluebuttonbn\task\base_send_notification::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_bigbluebuttonbn\task\base_send_notification::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\mod_bigbluebuttonbn\task\send_recording_ready_notification::class)]
 final class send_recording_ready_notification_test extends advanced_testcase {
     /**

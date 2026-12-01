@@ -36,7 +36,6 @@ use mod_bigbluebuttonbn\test\testcase_helper_trait;
  * @author    Jesus Federico  (jesus [at] blindsidenetworks [dt] com)
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\mod_bigbluebuttonbn\recording::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_bigbluebuttonbn\recording::class)]
 final class recording_test extends \advanced_testcase {
     use testcase_helper_trait;
 

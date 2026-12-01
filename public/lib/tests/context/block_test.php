@@ -71,7 +71,6 @@ final class block_test extends \advanced_testcase {
     /**
      * Tests levels.
      */
-    #[\PHPUnit\Framework\Attributes\CoversNothing]
     public function test_level(): void {
         $this->assertSame(80, block::LEVEL);
         $this->assertSame(CONTEXT_BLOCK, block::LEVEL);

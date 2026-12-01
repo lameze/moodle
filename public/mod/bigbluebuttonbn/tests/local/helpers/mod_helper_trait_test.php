@@ -37,7 +37,6 @@ use mod_bigbluebuttonbn\test\testcase_helper_trait;
  * @author    Laurent David (laurent@call-learning.fr)
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\mod_bigbluebuttonbn\local\helpers\mod_helper::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_bigbluebuttonbn\local\helpers\mod_helper::class)]
 final class mod_helper_trait_test extends \advanced_testcase {
     use testcase_helper_trait;
 

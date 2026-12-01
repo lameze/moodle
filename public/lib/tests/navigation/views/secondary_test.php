@@ -242,7 +242,7 @@ final class secondary_test extends \advanced_testcase {
             'Test by setting an empty string as node key to activate' => ['secondchild', ''],
             'Activate a node which does not exist in the tree'
                 => ['', 'foobar'],
-            'Activate the leaf node of the tree' => ['secondchild', 'ninethchild', null, true],
+            'Activate the leaf node of the tree' => ['secondchild', 'ninethchild', null],
             'Changing the $PAGE url which is different from action url of child6 and not setting active tab manually'
                 => ['', null, '/foobar'],
             'Having $PAGE url and child6 action url same and not setting active tab manually'

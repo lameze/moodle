@@ -35,7 +35,6 @@ require_once($CFG->libdir . '/outputlib.php');
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\theme_config::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\theme_config::class)]
 final class theme_config_test extends advanced_testcase {
     /**
      * Confirm that cyclic references created during SCSS compilation are released.

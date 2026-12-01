@@ -28,7 +28,6 @@ use mod_bigbluebuttonbn\test\testcase_helper_trait;
  * @author    Jesus Federico  (jesus [at] blindsidenetworks [dt] com)
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\mod_bigbluebuttonbn\local\proxy\recording_proxy::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_bigbluebuttonbn\local\proxy\recording_proxy::class)]
 final class recording_proxy_test extends \advanced_testcase {
     use testcase_helper_trait;
 

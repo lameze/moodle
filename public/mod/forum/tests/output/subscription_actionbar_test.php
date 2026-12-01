@@ -71,6 +71,18 @@ final class subscription_actionbar_test extends advanced_testcase {
     }
 
     /**
+     * Data provider for tests which only need to know whether the manage subscribers view is shown.
+     *
+     * @return array
+     */
+    public static function edit_provider(): array {
+        return array_map(
+            fn(array $data): array => [$data[0]],
+            self::view_manage_provider(),
+        );
+    }
+
+    /**
      * Both the select_menu data and the deprecated url_select data for the view and manage
      * subscribers selector are exported, with the current page selected.
      *
@@ -123,7 +135,7 @@ final class subscription_actionbar_test extends advanced_testcase {
      *
      * @param int $edit Whether the manage subscribers view is shown.
      */
-    #[DataProvider('view_manage_provider')]
+    #[DataProvider('edit_provider')]
     public function test_export_for_template_subscription_options(int $edit): void {
         $this->resetAfterTest();
 
@@ -142,7 +154,7 @@ final class subscription_actionbar_test extends advanced_testcase {
      *
      * @param int $edit Whether the manage subscribers view is shown.
      */
-    #[DataProvider('view_manage_provider')]
+    #[DataProvider('edit_provider')]
     public function test_export_for_template_omits_view_manage_when_forced(int $edit): void {
         $this->resetAfterTest();
 

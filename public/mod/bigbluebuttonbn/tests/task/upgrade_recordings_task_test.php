@@ -121,8 +121,9 @@ final class upgrade_recordings_task_test extends advanced_testcase {
                 'Migrated 15 recordings'
             ]
         ];
+        $output = $this->getActualOutputForAssertion();
         foreach ($matchesarray as $matches) {
-            $this->expectOutputRegex('/' . implode('.*', $matches) . '/s');
+            $this->assertMatchesRegularExpression('/' . implode('.*', $matches) . '/s', $output);
         }
         $this->resetDebugging(); // We might have debugging message that are sent by get_from_meetingid and can ignore them.
     }
@@ -184,8 +185,9 @@ final class upgrade_recordings_task_test extends advanced_testcase {
                 'Migrated 15 recordings'
             ]
         ];
+        $output = $this->getActualOutputForAssertion();
         foreach ($matchesarray as $matches) {
-            $this->expectOutputRegex('/' . implode('.*', $matches) . '/s');
+            $this->assertMatchesRegularExpression('/' . implode('.*', $matches) . '/s', $output);
         }
         $this->resetDebugging(); // We might have debugging message that are sent by get_from_meetingid and can ignore them.
     }

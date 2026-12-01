@@ -143,12 +143,24 @@ final class dates_test extends advanced_testcase {
 
 
     /**
+     * Data provider for the opening and closing date tests.
+     *
+     * @return array
+     */
+    public static function open_close_provider(): array {
+        return array_map(
+            fn(array $data): array => [$data[0], $data[1]],
+            self::get_dates_for_module_provider(),
+        );
+    }
+
+    /**
      * Test for get_open_date().
      *
      * @param int|null $open Opening time in the BigBlueButton.
      * @param int|null $close Closing time in the BigBlueButton.
      */
-    #[\PHPUnit\Framework\Attributes\DataProvider('get_dates_for_module_provider')]
+    #[\PHPUnit\Framework\Attributes\DataProvider('open_close_provider')]
     public function test_get_open_date(
         ?int $open,
         ?int $close,
@@ -168,7 +180,7 @@ final class dates_test extends advanced_testcase {
      * @param int|null $open Opening time in the BigBlueButton.
      * @param int|null $close Closing time in the BigBlueButton.
      */
-    #[\PHPUnit\Framework\Attributes\DataProvider('get_dates_for_module_provider')]
+    #[\PHPUnit\Framework\Attributes\DataProvider('open_close_provider')]
     public function test_get_close_date(
         ?int $open,
         ?int $close,

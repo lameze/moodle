@@ -69,16 +69,16 @@ final class config_key_test extends \advanced_testcase {
     }
 
     /**
-     * Provide a seb file, the expected Config Key and a password if encrypted.
+     * Provide a seb file and the expected Config Key.
      *
      * @return array
      */
     public static function real_ck_hash_provider(): array {
         return [
             'unencrypted_mac2.1.4' => ['unencrypted_mac_001.seb',
-                    '4fa9af8ec8759eb7c680752ef4ee5eaf1a860628608fccae2715d519849f9292', ''],
+                    '4fa9af8ec8759eb7c680752ef4ee5eaf1a860628608fccae2715d519849f9292'],
             'unencrypted_win2.2.3' => ['unencrypted_win_223.seb',
-                    '2534e4e9f3188f9f9133bf7cf7b4c5d898292bbd7e8d0230f39d1176636a1431', ''],
+                    '2534e4e9f3188f9f9133bf7cf7b4c5d898292bbd7e8d0230f39d1176636a1431'],
         ];
     }
 }
