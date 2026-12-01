@@ -291,7 +291,6 @@ final class base_test extends \advanced_testcase {
      * @param string $plugin
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('plugins_not_supporting_ordering')]
-    #[\PHPUnit\Framework\Attributes\CoversNothing]
     public function test_get_sorted_plugins(
         string $plugin,
     ): void {

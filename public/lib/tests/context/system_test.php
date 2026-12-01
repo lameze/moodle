@@ -34,7 +34,6 @@ final class system_test extends \advanced_testcase {
     /**
      * Tests legacy class.
      */
-    #[\PHPUnit\Framework\Attributes\CoversNothing]
     public function test_legacy_classname(): void {
         $context = \context_system::instance();
         $this->assertInstanceOf(system::class, $context);
@@ -64,7 +63,6 @@ final class system_test extends \advanced_testcase {
     /**
      * Tests context level.
      */
-    #[\PHPUnit\Framework\Attributes\CoversNothing]
     public function test_level(): void {
         $this->assertSame(10, system::LEVEL);
         $this->assertSame(CONTEXT_SYSTEM, system::LEVEL);

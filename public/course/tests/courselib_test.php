@@ -69,7 +69,6 @@ require_once($CFG->dirroot . '/course/lib.php');
 #[\PHPUnit\Framework\Attributes\CoversFunction('delete_course')]
 #[\PHPUnit\Framework\Attributes\CoversMethod(\restore_plan::class, 'execute')]
 #[\PHPUnit\Framework\Attributes\CoversFunction('duplicate_module')]
-#[\PHPUnit\Framework\Attributes\CoversFunction('duplicate_module')]
 #[\PHPUnit\Framework\Attributes\CoversFunction('reset_course_userdata')]
 #[\PHPUnit\Framework\Attributes\CoversFunction('course_get_courseimage')]
 #[\PHPUnit\Framework\Attributes\CoversFunction('course_get_communication_instance_data')]

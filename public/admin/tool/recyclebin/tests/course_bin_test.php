@@ -239,7 +239,6 @@ final class course_bin_test extends \advanced_testcase {
      * Test that the activity is NOT stored in bin when
      * in Automated backup setup settings "backup_auto_activities" is disabled.
      */
-    #[\PHPUnit\Framework\Attributes\DataProvider('recycle_bin_settings_provider')]
     public function test_coursemodule_restore_with_activity_setting_disabled(): void {
 
         // Set the configuration to not include activities in the automated backup.

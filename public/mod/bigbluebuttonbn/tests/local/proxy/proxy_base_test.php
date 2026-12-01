@@ -35,7 +35,6 @@ use mod_bigbluebuttonbn\test\testcase_helper_trait;
  * @author    Laurent David  (laurent [at] call-learning [dt] fr)
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\mod_bigbluebuttonbn\local\proxy\proxy_base::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_bigbluebuttonbn\local\proxy\proxy_base::class)]
 final class proxy_base_test extends \advanced_testcase {
     use testcase_helper_trait;
 

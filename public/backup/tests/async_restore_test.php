@@ -224,11 +224,11 @@ final class async_restore_test extends \advanced_testcase {
         $asynctask = new \core\task\asynchronous_restore_task();
         $asynctask->set_custom_data(['backupid' => $restoreid]);
 
-        // We are expecting a specific message output during this test.
-        $this->expectOutputRegex('/invalid controller/');
-
         // Execute adhoc task.
         $asynctask->execute();
+
+        // We are expecting a specific message output during this test.
+        $this->assertMatchesRegularExpression('/invalid controller/', $this->getActualOutputForAssertion());
 
         // Now delete the record and confirm an entirely missing controller is handled.
         $DB->delete_records('backup_controllers');
@@ -237,10 +237,10 @@ final class async_restore_test extends \advanced_testcase {
         $asynctask = new \core\task\asynchronous_restore_task();
         $asynctask->set_custom_data(['backupid' => $restoreid]);
 
-        // We are expecting a specific message output during this test.
-        $this->expectOutputRegex('/Unable to find restore controller/');
-
         // Execute adhoc task.
         $asynctask->execute();
+
+        // We are expecting a specific message output during this test.
+        $this->assertMatchesRegularExpression('/Unable to find restore controller/', $this->getActualOutputForAssertion());
     }
 }

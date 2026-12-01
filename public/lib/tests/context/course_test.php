@@ -34,7 +34,6 @@ final class course_test extends \advanced_testcase {
     /**
      * Tests legacy class.
      */
-    #[\PHPUnit\Framework\Attributes\CoversNothing]
     public function test_legacy_classname(): void {
         global $SITE;
         $course = $SITE;
@@ -68,7 +67,6 @@ final class course_test extends \advanced_testcase {
     /**
      * Tests levels.
      */
-    #[\PHPUnit\Framework\Attributes\CoversNothing]
     public function test_level(): void {
         $this->assertSame(50, course::LEVEL);
         $this->assertSame(CONTEXT_COURSE, course::LEVEL);
