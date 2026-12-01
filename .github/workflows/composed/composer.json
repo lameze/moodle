@@ -4,7 +4,7 @@
         "moodle/composer-installer": "^1",
         "moodle/moodle-composer-scaffold": "^1",
         "moodle/moodle": "@dev",
-        "moodle/moodle-testing": "^1.0"
+        "moodle/moodle-testing": "^2.0"
     },
     "repositories": [
         {
