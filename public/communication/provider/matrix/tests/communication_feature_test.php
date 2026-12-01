@@ -36,7 +36,6 @@ require_once(__DIR__ . '/../../../tests/communication_test_helper_trait.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\communication_matrix\communication_feature::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\communication_matrix\communication_feature::class)]
 final class communication_feature_test extends \advanced_testcase {
     use matrix_test_helper_trait;
     use communication_test_helper_trait;

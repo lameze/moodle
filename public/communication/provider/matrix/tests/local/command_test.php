@@ -33,7 +33,6 @@ require_once(dirname(__DIR__) . '/matrix_client_test_trait.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\communication_matrix\local\command::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\communication_matrix\local\command::class)]
 final class command_test extends \advanced_testcase {
     use \communication_matrix\matrix_client_test_trait;
 

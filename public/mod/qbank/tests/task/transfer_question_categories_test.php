@@ -998,13 +998,18 @@ final class transfer_question_categories_test extends \advanced_testcase {
         // 2 used/unused course categories.
         $this->assertCount(8, $questiontasks);
 
-        $this->expectOutputRegex('~Moving files and tags~');
         // Delete one of the categories before running the tasks, to ensure missing categories are handled gracefully.
         $unusedcat = $DB->get_record('question_categories', ['name' => 'Unused Question Cat']);
         question_category_delete_safe($unusedcat);
-        $this->expectOutputRegex("~Could not find a category record for id {$unusedcat->id}. Terminating task.~");
 
         $this->runAdhocTasks();
+
+        $output = $this->getActualOutputForAssertion();
+        $this->assertMatchesRegularExpression('~Moving files and tags~', $output);
+        $this->assertMatchesRegularExpression(
+            "~Could not find a category record for id {$unusedcat->id}. Terminating task.~",
+            $output,
+        );
 
         // The files have now been moved to the new context.
         $this->assertFalse($fs->file_exists(

@@ -198,12 +198,15 @@ final class icon_system_test extends advanced_testcase {
      * @return array
      */
     public static function invalid_instance_provider(): array {
-        return array_filter(
-            self::icon_system_provider(),
-            function($data) {
-                return !$data[2];
-            },
-            ARRAY_FILTER_USE_BOTH
+        return array_map(
+            fn(array $data): array => [$data[0], $data[1]],
+            array_filter(
+                self::icon_system_provider(),
+                function ($data) {
+                    return !$data[2];
+                },
+                ARRAY_FILTER_USE_BOTH
+            ),
         );
     }
 
@@ -213,12 +216,15 @@ final class icon_system_test extends advanced_testcase {
      * @return array
      */
     public static function valid_instance_provider(): array {
-        return array_filter(
-            self::icon_system_provider(),
-            function($data) {
-                return $data[2];
-            },
-            ARRAY_FILTER_USE_BOTH
+        return array_map(
+            fn(array $data): array => [$data[0], $data[1]],
+            array_filter(
+                self::icon_system_provider(),
+                function ($data) {
+                    return $data[2];
+                },
+                ARRAY_FILTER_USE_BOTH
+            ),
         );
     }
 

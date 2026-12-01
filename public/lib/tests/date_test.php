@@ -34,7 +34,6 @@ defined('MOODLE_INTERNAL') || die();
  * @author    Petr Skoda <petr.skoda@totaralms.com>
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\core_date::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\core_date::class)]
 final class date_test extends advanced_testcase {
     /**
      * Test that the HTTP date format produces valid RFC 9110 / RFC 7231 IMF-fixdate output.
@@ -208,7 +207,6 @@ final class date_test extends advanced_testcase {
     /**
      * We are only checking lang strings existence here, not code.
      */
-    #[\PHPUnit\Framework\Attributes\CoversNothing]
     public function test_timezone_all_lang_strings(): void {
         // We only run this test when PHPUNIT_LONGTEST is enabled, test_get_localised_timezone()
         // is already checking the names of a few, hopefully stable enough to be run always.

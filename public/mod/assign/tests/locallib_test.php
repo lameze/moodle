@@ -2070,14 +2070,14 @@ final class locallib_test extends \advanced_testcase {
         $this->submit_for_grading($student, $assign);
         $this->grade_submission($teacher, $assign, $student, 50.0);
 
-        $this->expectOutputRegex('/Done processing 1 assignment submissions/');
         \core\cron::setup_user();
         \assign::cron();
 
         // Regrade.
         $this->grade_submission($teacher, $assign, $student, 50.0);
 
-        $this->expectOutputRegex('/Done processing 1 assignment submissions/');
+        // Both cron runs should process the submission.
+        $this->expectOutputRegex('/Done processing 1 assignment submissions.*Done processing 1 assignment submissions/s');
         \core\cron::setup_user();
         $sink = $this->redirectMessages();
         \assign::cron();
@@ -3299,7 +3299,6 @@ You can see it appended to your <a href="' . $assignurl .
     /**
      * Test reopen behavior when in "Automatic" mode.
      */
-    #[\PHPUnit\Framework\Attributes\CoversNothing]
     public function test_attempt_reopen_method_automatic(): void {
         global $PAGE;
 

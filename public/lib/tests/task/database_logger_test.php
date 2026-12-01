@@ -240,11 +240,9 @@ final class database_logger_test extends \advanced_testcase {
      */
     public static function delete_task_logs_provider(): array {
         return [
-            [
-                [0],
-                [1],
-                [1, 2, 3, 4, 5],
-            ],
+            [[0]],
+            [[1]],
+            [[1, 2, 3, 4, 5]],
         ];
     }
 

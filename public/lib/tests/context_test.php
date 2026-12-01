@@ -30,7 +30,6 @@ final class context_test extends \advanced_testcase {
     /**
      * Tests legacy class name.
      */
-    #[\PHPUnit\Framework\Attributes\CoversNothing]
     public function test_legacy_classname(): void {
         $this->assertSame('core\context', context::class);
 

@@ -142,7 +142,6 @@ final class modlib_test extends \advanced_testcase {
     /**
      * Test course code has no direct dependency on AI placement plugins.
      */
-    #[\PHPUnit\Framework\Attributes\CoversNothing]
     public function test_course_code_has_no_ai_placement_dependencies(): void {
         global $CFG;
 

@@ -70,12 +70,16 @@ final class parameter_test extends route_testcase {
                     'required' => true,
                     'default' => 0,
                 ],
+            ],
+            [
                 [
                     'name' => 'example',
                     'in'  => parameter::IN_PATH,
                     'required' => true,
                     'default' => false,
                 ],
+            ],
+            [
                 [
                     'name' => 'example',
                     'in'  => parameter::IN_PATH,

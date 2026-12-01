@@ -34,7 +34,6 @@ final class module_test extends \advanced_testcase {
     /**
      * Tests legacy class.
      */
-    #[\PHPUnit\Framework\Attributes\CoversNothing]
     public function test_legacy_classname(): void {
         $this->resetAfterTest();
 
@@ -74,7 +73,6 @@ final class module_test extends \advanced_testcase {
     /**
      * Tests context level.
      */
-    #[\PHPUnit\Framework\Attributes\CoversNothing]
     public function test_level(): void {
         $this->assertSame(70, module::LEVEL);
         $this->assertSame(CONTEXT_MODULE, module::LEVEL);

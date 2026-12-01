@@ -405,7 +405,10 @@ final class eventobservers_test extends \advanced_testcase {
             $task->execute();
             \core\task\manager::adhoc_task_complete($task);
         }
-        $this->expectOutputRegex("/^Sending message to the user with id \d+ for the subscription with id \d+\.\.\..Sent./ms");
+        $this->assertMatchesRegularExpression(
+            "/^Sending message to the user with id \d+ for the subscription with id \d+\.\.\..Sent./ms",
+            $this->getActualOutputForAssertion(),
+        );
     }
 
     /**

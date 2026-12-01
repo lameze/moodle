@@ -47,10 +47,12 @@ final class reset_course_test extends \advanced_testcase {
         $resetdata->reset_notes = true;
         $task = reset_course::create($resetdata);
 
-        $this->expectOutputRegex("~Resetting course ID 100~");
-        $this->expectOutputRegex("~Course with ID 100 not found. It may have been deleted. Skipping reset.~");
         // Run the task.
         $task->execute();
+
+        $output = $this->getActualOutputForAssertion();
+        $this->assertMatchesRegularExpression("~Resetting course ID 100~", $output);
+        $this->assertMatchesRegularExpression("~Course with ID 100 not found. It may have been deleted. Skipping reset.~", $output);
     }
 
     /**
@@ -86,12 +88,14 @@ final class reset_course_test extends \advanced_testcase {
 
         $this->assertTrue($DB->record_exists('post', ['module' => 'notes', 'courseid' => $course->id]));
 
-        $this->expectOutputRegex("~Resetting course ID {$course->id}~");
-        $this->expectOutputRegex("~Found course {$course->shortname}. Starting reset.~");
-        $this->expectOutputRegex("~Delete notes~");
-        $this->expectOutputRegex("~Reset complete~");
         // Run the task.
         $task->execute();
+
+        $output = $this->getActualOutputForAssertion();
+        $this->assertMatchesRegularExpression("~Resetting course ID {$course->id}~", $output);
+        $this->assertMatchesRegularExpression("~Found course {$course->shortname}. Starting reset.~", $output);
+        $this->assertMatchesRegularExpression("~All notes \\| Done~", $output);
+        $this->assertMatchesRegularExpression("~Reset complete~", $output);
 
         // Verify the course has been reset.
         $this->assertFalse($DB->record_exists('post', ['module' => 'notes', 'courseid' => $course->id]));

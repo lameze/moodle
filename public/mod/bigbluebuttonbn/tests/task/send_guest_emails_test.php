@@ -26,7 +26,6 @@ use advanced_testcase;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\mod_bigbluebuttonbn\task\send_guest_emails::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_bigbluebuttonbn\task\send_guest_emails::class)]
 final class send_guest_emails_test extends advanced_testcase {
     /**
      * Check if set instance ID works correctly

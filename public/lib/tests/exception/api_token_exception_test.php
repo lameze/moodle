@@ -37,7 +37,7 @@ final class api_token_exception_test extends \advanced_testcase {
      *
      * @param string $classname
      */
-    #[\PHPUnit\Framework\Attributes\DataProvider('api_token_exception_provider')]
+    #[\PHPUnit\Framework\Attributes\DataProvider('api_token_exception_class_provider')]
     public function test_implements_response_aware_exception(string $classname): void {
         $exception = new $classname();
         $this->assertInstanceOf(response_aware_exception::class, $exception);
@@ -48,7 +48,7 @@ final class api_token_exception_test extends \advanced_testcase {
      *
      * @param string $classname
      */
-    #[\PHPUnit\Framework\Attributes\DataProvider('api_token_exception_provider')]
+    #[\PHPUnit\Framework\Attributes\DataProvider('api_token_exception_class_provider')]
     public function test_get_response_classname(string $classname): void {
         $exception = new $classname();
         $this->assertEquals(unauthorized_api_response::class, $exception->get_response_classname());
@@ -87,5 +87,17 @@ final class api_token_exception_test extends \advanced_testcase {
                 get_string('invalidapitoken', 'error'),
             ],
         ];
+    }
+
+    /**
+     * Data provider for the API token exception tests which only need the exception class name.
+     *
+     * @return array[]
+     */
+    public static function api_token_exception_class_provider(): array {
+        return array_map(
+            fn(array $data): array => [$data[0]],
+            self::api_token_exception_provider(),
+        );
     }
 }
