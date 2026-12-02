@@ -398,4 +398,70 @@ STRING;
             (new \ReflectionClass(\navigation_node::class))->getStaticPropertyValue('fullmeurl', null),
         );
     }
+
+    /**
+     * Test that expectErrorLog() captures error_log() output, so the after-test check passes.
+     *
+     * @covers \base_testcase::expectErrorLog
+     */
+    public function test_expect_error_log(): void {
+        $original = ini_get('error_log');
+
+        $this->expectErrorLog();
+        $capturefile = ini_get('error_log');
+        $this->assertNotSame($original, $capturefile);
+
+        error_log('Expected error log message');
+        $this->assertStringContainsString('Expected error log message', file_get_contents($capturefile));
+    }
+
+    /**
+     * Test that the error_log setting is restored when an after-test hook throws.
+     *
+     * @covers \base_testcase::runBare
+     */
+    public function test_expect_error_log_restored_when_teardown_throws(): void {
+        require_once(__DIR__ . '/fixtures/error_log_teardown_fixture.php');
+        $original = ini_get('error_log');
+
+        $test = new \core_phpunit\error_log_teardown_fixture('test_teardown_throws');
+        $result = $test->run();
+
+        $this->assertSame(1, $result->errorCount());
+        $this->assertSame($original, ini_get('error_log'));
+    }
+
+    /**
+     * Test that the error_log setting is restored once the expected output has been checked.
+     *
+     * @covers \base_testcase::verify_expected_error_log
+     */
+    public function test_expect_error_log_restores_setting(): void {
+        $original = ini_get('error_log');
+
+        $this->expectErrorLog();
+        error_log('Expected error log message');
+        $this->verify_expected_error_log();
+
+        $this->assertSame($original, ini_get('error_log'));
+    }
+
+    /**
+     * Test that a test calling expectErrorLog() fails when nothing is written to the error log.
+     *
+     * @covers \base_testcase::verify_expected_error_log
+     */
+    public function test_expect_error_log_without_output(): void {
+        $original = ini_get('error_log');
+
+        $this->expectErrorLog();
+        try {
+            $this->verify_expected_error_log();
+            $this->fail('The missing error_log() call was not reported');
+        } catch (\PHPUnit\Framework\ExpectationFailedException $e) {
+            $this->assertStringContainsString('error_log() was not called', $e->getMessage());
+        }
+
+        $this->assertSame($original, ini_get('error_log'));
+    }
 }
