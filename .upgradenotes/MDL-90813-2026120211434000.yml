@@ -1,0 +1,13 @@
+issueNumber: MDL-90813
+notes:
+  core:
+    - message: >-
+        A new `expectErrorLog()` method has been added to `base_testcase`, so it
+        is available in all Moodle test cases. It matches
+        `TestCase::expectErrorLog()` in PHPUnit 12, which Moodle uses from
+        version 6.0, where a test that writes to the PHP error log with
+        `error_log()` fails unless it calls `expectErrorLog()`. Plugins can now
+        use the same test code on this version and on Moodle 6.0 and later.
+        After the call, `error_log()` output is captured in a temporary file,
+        and the test fails if nothing was written.
+      type: improved
