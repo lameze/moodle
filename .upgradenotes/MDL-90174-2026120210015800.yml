@@ -1,0 +1,46 @@
+issueNumber: MDL-90174
+notes:
+  core:
+    - message: >-
+        PHPUnit has been upgraded from version 11.5 to 12.5, via the
+        `moodle/moodle-testing` 2.0 Composer package. Unit tests in plugins may
+        need the following changes:
+
+
+        * Doc-comment annotations such as `@covers` and `@dataProvider` are no
+        longer read. Use the equivalent attributes instead, for example
+        `#[\PHPUnit\Framework\Attributes\CoversClass]` and
+        `#[\PHPUnit\Framework\Attributes\DataProvider]`.
+
+        * The `returnValue()`, `returnValueMap()`, `returnCallback()`,
+        `returnSelf()`, `returnArgument()` and `onConsecutiveCalls()` methods
+        have been removed. Use `willReturn()`, `willReturnMap()`,
+        `willReturnCallback()`, `willReturnSelf()`, `willReturnArgument()` and
+        `willReturnOnConsecutiveCalls()` instead.
+
+        * The `getMockForAbstractClass()` and `getMockForTrait()` methods have
+        been removed. Use `createMock()` or `getMockBuilder()` instead.
+
+        * Test case classes can no longer declare a constructor, because
+        `TestCase::__construct()` is now final.
+
+        * `assertEqualsCanonicalizing()` now keeps array keys unless both arrays
+        are lists, and no longer treats integer and string values as equal. Use
+        `array_values()` where the keys do not matter, and compare values of
+        the same type, for example by casting database IDs to `int`.
+
+        * Repeated `#[CoversClass]`, `#[CoversFunction]` or `#[CoversMethod]`
+        attributes for the same target, data sets that provide more arguments
+        than the test method accepts, and more than one call to
+        `expectOutputRegex()` or `expectOutputString()` in a test now raise
+        PHPUnit warnings, which fail the test run. To check several patterns
+        against the output, assert on `getActualOutputForAssertion()` instead.
+
+        * Output written with `error_log()` during a test now marks the test as
+        risky and fails the test run. Declare it with `expectErrorLog()`.
+
+
+        For the full list of changes, see the [PHPUnit 12
+        announcement](https://phpunit.de/announcements/phpunit-12.html) and the
+        [PHPUnit 12.5 documentation](https://docs.phpunit.de/en/12.5/).
+      type: changed
