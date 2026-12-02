@@ -26,11 +26,15 @@ use core\test\phpunit\phpunit_util;
  * @copyright  2012 Petr Skoda {@link http://skodak.org}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\base_testcase::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\basic_testcase::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(phpunit_util::class)]
 final class basic_test extends \basic_testcase {
     /** @var bool */
     protected bool $testassertexecuted = false;
+
+    /** @var string|null The error_log setting that the after-test hooks should see, or null to skip the check. */
+    protected ?string $expectederrorlogsetting = null;
 
     protected function setUp(): void {
         parent::setUp();
@@ -339,5 +343,78 @@ STRING;
         $this->assertNull(
             (new \ReflectionClass(\navigation_node::class))->getStaticPropertyValue('fullmeurl', null),
         );
+    }
+
+    /**
+     * Test that expectErrorLog() captures error_log() output, so the after-test check passes.
+     */
+    public function test_expect_error_log(): void {
+        $original = ini_get('error_log');
+
+        $this->expectErrorLog();
+        $capturefile = ini_get('error_log');
+        $this->assertNotSame($original, $capturefile);
+
+        error_log('Expected error log message');
+        $this->assertStringContainsString('Expected error log message', file_get_contents($capturefile));
+    }
+
+    /**
+     * Test that the error_log setting is restored before the other after-test hooks run.
+     *
+     * This means that the setting is restored even when one of those hooks throws. The check itself is
+     * done by check_error_log_restored(), which runs as an after-test hook of this class.
+     */
+    public function test_expect_error_log_restored_before_other_hooks(): void {
+        $this->expectederrorlogsetting = ini_get('error_log');
+
+        $this->expectErrorLog();
+        error_log('Expected error log message');
+    }
+
+    /**
+     * Check that the error_log setting has already been restored when this class's after-test hooks run.
+     */
+    #[\PHPUnit\Framework\Attributes\After]
+    public function check_error_log_restored(): void {
+        if ($this->expectederrorlogsetting === null) {
+            return;
+        }
+
+        $this->assertSame(
+            $this->expectederrorlogsetting,
+            ini_get('error_log'),
+            'The error_log setting was not restored before the other after-test hooks ran',
+        );
+    }
+
+    /**
+     * Test that the error_log setting is restored once the expected output has been checked.
+     */
+    public function test_expect_error_log_restores_setting(): void {
+        $original = ini_get('error_log');
+
+        $this->expectErrorLog();
+        error_log('Expected error log message');
+        $this->verify_expected_error_log();
+
+        $this->assertSame($original, ini_get('error_log'));
+    }
+
+    /**
+     * Test that a test calling expectErrorLog() fails when nothing is written to the error log.
+     */
+    public function test_expect_error_log_without_output(): void {
+        $original = ini_get('error_log');
+
+        $this->expectErrorLog();
+        try {
+            $this->verify_expected_error_log();
+            $this->fail('The missing error_log() call was not reported');
+        } catch (\PHPUnit\Framework\ExpectationFailedException $e) {
+            $this->assertStringContainsString('error_log() was not called', $e->getMessage());
+        }
+
+        $this->assertSame($original, ini_get('error_log'));
     }
 }
