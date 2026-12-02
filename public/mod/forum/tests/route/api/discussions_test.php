@@ -85,6 +85,7 @@ final class discussions_test extends route_testcase {
         return $this->process_api_request(
             'PATCH',
             $path,
+            headers: ['X-Moodle-Sesskey' => sesskey()],
             body: Utils::streamFor(json_encode((object) $body)),
         );
     }
