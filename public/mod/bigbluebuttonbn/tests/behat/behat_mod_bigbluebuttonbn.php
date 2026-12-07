@@ -78,7 +78,7 @@ class behat_mod_bigbluebuttonbn extends behat_base {
             );
         }
 
-        set_config('bigbluebuttonbn_server_url', TEST_MOD_BIGBLUEBUTTONBN_MOCK_SERVER);
+        set_config('bigbluebuttonbn_server_url', \mod_bigbluebuttonbn\test\mock_server::get_base_url());
     }
 
     /**
@@ -118,7 +118,7 @@ XPATH
      * @return moodle_url
      */
     public static function get_mocked_server_url(string $endpoint = '', array $params = []): moodle_url {
-        return new moodle_url(TEST_MOD_BIGBLUEBUTTONBN_MOCK_SERVER . '/' . $endpoint, $params);
+        return \mod_bigbluebuttonbn\test\mock_server::get_url($endpoint, $params);
     }
 
     /**
