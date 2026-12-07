@@ -18,6 +18,13 @@ body.behat-site {
         }
     }
 
+    // The footer buttons are fixed to the bottom corner of the window and can cover the element behat
+    // clicks on, so we keep them in the footer for behat.
+    .btn-footer-popover,
+    .btn-footer-communication {
+        position: static;
+    }
+
     // We need more spacing in action menus so behat does not click on the wrong menu item.
     .dropdown-item {
         margin-top: 4px !important; /* stylelint-disable declaration-no-important */

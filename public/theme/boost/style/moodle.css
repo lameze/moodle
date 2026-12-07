@@ -46149,6 +46149,10 @@ body.behat-site .stickyfooter .sticky-footer-content-wrapper {
   padding: 0;
   margin: 0;
 }
+body.behat-site .btn-footer-popover,
+body.behat-site .btn-footer-communication {
+  position: static;
+}
 body.behat-site .dropdown-item {
   margin-top: 4px !important; /* stylelint-disable declaration-no-important */
 }
