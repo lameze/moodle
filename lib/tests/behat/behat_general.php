@@ -773,7 +773,7 @@ class behat_general extends behat_base {
             "[count(descendant::*[contains(., $xpathliteral)]) = 0]";
 
         try {
-            $nodes = $this->find_all('xpath', $xpath);
+            $this->find_all('xpath', $xpath);
         } catch (ElementNotFoundException $e) {
             throw new ExpectationException('"' . $text . '" text was not found in the page', $this->getSession());
         }
@@ -787,10 +787,12 @@ class behat_general extends behat_base {
         // We spin as we don't have enough checking that the element is there, we
         // should also ensure that the element is visible. Using microsleep as this
         // is a repeated step and global performance is important.
+        // The nodes are looked up again on each try: the page or iframe may still be loading, and the
+        // first match can be a node that never shows, such as the <title> of a half-parsed document.
         $this->spin(
-            function($context, $args) {
-
-                foreach ($args['nodes'] as $node) {
+            function ($context, $args) {
+                $nodes = $context->getSession()->getPage()->findAll('xpath', $args['xpath']);
+                foreach ($nodes as $node) {
                     if ($node->isVisible()) {
                         return true;
                     }
@@ -799,7 +801,7 @@ class behat_general extends behat_base {
                 // If non of the nodes is visible we loop again.
                 throw new ExpectationException('"' . $args['text'] . '" text was found but was not visible', $context->getSession());
             },
-            array('nodes' => $nodes, 'text' => $text),
+            ['xpath' => $xpath, 'text' => $text],
             false,
             false,
             true
@@ -892,7 +894,7 @@ class behat_general extends behat_base {
 
         // Wait until it finds the text inside the container, otherwise custom exception.
         try {
-            $nodes = $this->find_all('xpath', $xpath, false, $container);
+            $this->find_all('xpath', $xpath, false, $container);
         } catch (ElementNotFoundException $e) {
             throw new ExpectationException('"' . $text . '" text was not found in the "' . $element . '" element', $this->getSession());
         }
@@ -905,10 +907,11 @@ class behat_general extends behat_base {
 
         // We also check the element visibility when running JS tests. Using microsleep as this
         // is a repeated step and global performance is important.
+        // The nodes are looked up again on each try, as in assert_page_contains_text().
         $this->spin(
-            function($context, $args) {
-
-                foreach ($args['nodes'] as $node) {
+            function ($context, $args) {
+                $nodes = $args['container']->findAll('xpath', $args['xpath']);
+                foreach ($nodes as $node) {
                     if ($node->isVisible()) {
                         return true;
                     }
@@ -916,7 +919,7 @@ class behat_general extends behat_base {
 
                 throw new ExpectationException('"' . $args['text'] . '" text was found in the "' . $args['element'] . '" element but was not visible', $context->getSession());
             },
-            array('nodes' => $nodes, 'text' => $text, 'element' => $element),
+            ['container' => $container, 'xpath' => $xpath, 'text' => $text, 'element' => $element],
             false,
             false,
             true
