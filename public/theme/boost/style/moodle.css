@@ -44596,6 +44596,9 @@ body.behat-site .stickyfooter .sticky-footer-content-wrapper {
   padding: 0;
   margin: 0;
 }
+body.behat-site.path-mod-assign .gradingtable thead tr {
+  position: static;
+}
 body.behat-site .dropdown-item {
   margin-top: 4px !important; /* stylelint-disable declaration-no-important */
 }

@@ -18,6 +18,12 @@ body.behat-site {
         }
     }
 
+    // The assignment grading table header sticks below the navbar, but the navbar is not fixed here.
+    // When the driver scrolls a row to the top of the window, the header can end up covering it.
+    &.path-mod-assign .gradingtable thead tr {
+        position: static;
+    }
+
     // We need more spacing in action menus so behat does not click on the wrong menu item.
     .dropdown-item {
         margin-top: 4px !important; /* stylelint-disable declaration-no-important */

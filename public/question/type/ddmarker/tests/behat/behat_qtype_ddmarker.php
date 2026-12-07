@@ -68,7 +68,9 @@ class behat_qtype_ddmarker extends behat_base {
         // DOM node so that its centre is over the centre of anothe DOM node.
         // Therefore to make it drag to the specified place, we have to add
         // a target div.
-        // We also need to scroll the marker into view so we can calculate the correct offsetHeight and offsetWidth.
+        // We also need the marker in view so we can calculate the correct offsetHeight and offsetWidth.
+        // The marker and the drop target must both be inside the viewport, or WebDriver refuses to move
+        // to the target, so bring the whole drag-drop area (background image and markers) into view.
         $markerxpath = $this->marker_xpath($marker);
         $this->execute_script("
                 (function() {
@@ -85,7 +87,7 @@ class behat_qtype_ddmarker extends behat_base {
                         const widthRatio = image.offsetWidth / image.naturalWidth;
                         const heightRatio = image.offsetHeight / image.naturalHeight;
                         const marker = document.evaluate('{$markerxpath}', document, null, XPathResult.ANY_TYPE, null).iterateNext();
-                        marker.scrollIntoView();
+                        container.closest('.ddarea').scrollIntoView({block: 'center'});
                         const xadjusted = {$x} * widthRatio
                                         + (container.offsetWidth - image.offsetWidth) / 2
                                         + marker.offsetWidth / 2;
