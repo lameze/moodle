@@ -25,6 +25,7 @@ import {groupFetch} from 'core_group/comboboxsearch/repository';
 import {renderForPromise, replaceNodeContents} from 'core/templates';
 import {debounce} from 'core/utils';
 import Notification from 'core/notification';
+import Pending from 'core/pending';
 
 export default class GroupSearch extends search_combobox {
 
@@ -72,11 +73,13 @@ export default class GroupSearch extends search_combobox {
             listbox.scrollTop = 0;
 
             // Use setTimeout to make sure the following code is executed after the click event is handled.
+            const pendingPromise = new Pending('core_group/comboboxsearch/group:clearSearch');
             setTimeout(() => {
                 if (this.searchInput.value !== '') {
                     this.searchInput.value = '';
                     this.searchInput.dispatchEvent(new Event('input', {bubbles: true}));
                 }
+                pendingPromise.resolve();
             });
         });
 
@@ -225,7 +228,7 @@ export default class GroupSearch extends search_combobox {
             }
             // User has given something for us to filter against.
             await this.filterrenderpipe();
-        }, 300));
+        }, 300, {pending: true}));
     }
 
     /**
