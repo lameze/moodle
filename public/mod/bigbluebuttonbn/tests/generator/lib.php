@@ -29,6 +29,7 @@ use mod_bigbluebuttonbn\instance;
 use mod_bigbluebuttonbn\local\config;
 use mod_bigbluebuttonbn\logger;
 use mod_bigbluebuttonbn\recording;
+use mod_bigbluebuttonbn\test\mock_server;
 
 /**
  * bigbluebuttonbn module data generator
@@ -333,7 +334,7 @@ class mod_bigbluebuttonbn_generator extends \testing_module_generator {
      * @return moodle_url
      */
     protected function get_mocked_server_url(string $endpoint = '', array $params = []): moodle_url {
-        return new moodle_url(TEST_MOD_BIGBLUEBUTTONBN_MOCK_SERVER . '/' . $endpoint, $params);
+        return mock_server::get_url($endpoint, $params);
     }
 
     /**
