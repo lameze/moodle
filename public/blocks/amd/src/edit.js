@@ -22,6 +22,7 @@
  */
 
 import ModalForm from 'core_form/modalform';
+import Pending from 'core/pending';
 
 const SELECTORS = {
     EDITBLOCK: '[data-action="editblock"][data-blockid][data-blockform]',
@@ -51,6 +52,8 @@ export const init = (pagehash) => {
         // Reload the page when the form is submitted, there is no possibility
         // currently to request contents update of just one block on the page.
         modalForm.addEventListener(modalForm.events.FORM_SUBMITTED, () => {
+            // Never resolved: the reload replaces this page, and until it does Behat must not act on it.
+            new Pending('core_block/edit:reload');
             location.reload();
         });
 
