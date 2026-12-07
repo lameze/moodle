@@ -21,6 +21,7 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import search_combobox from 'core/comboboxsearch/search_combobox';
+import Pending from 'core/pending';
 import * as Repository from 'core_grades/searchwidget/repository';
 import {renderForPromise, replaceNodeContents} from 'core/templates';
 import {debounce} from 'core/utils';
@@ -65,11 +66,13 @@ export default class GradeItemSearch extends search_combobox {
             listbox.scrollTop = 0;
 
             // Use setTimeout to make sure the following code is executed after the click event is handled.
+            const pendingPromise = new Pending('core_grades/comboboxsearch/grade:clearSearch');
             setTimeout(() => {
                 if (this.searchInput.value !== '') {
                     this.searchInput.value = '';
                     this.searchInput.dispatchEvent(new Event('input', {bubbles: true}));
                 }
+                pendingPromise.resolve();
             });
         });
 
@@ -185,7 +188,7 @@ export default class GradeItemSearch extends search_combobox {
             }
             // User has given something for us to filter against.
             await this.filterrenderpipe();
-        }, 300));
+        }, 300, {pending: true}));
     }
 
     /**
@@ -230,7 +233,7 @@ export default class GradeItemSearch extends search_combobox {
                 // Display the "clear" search button in the search bar.
                 this.clearSearchButton.classList.remove('d-none');
             }
-        }, 300));
+        }, 300, {pending: true}));
     }
 
     /**
