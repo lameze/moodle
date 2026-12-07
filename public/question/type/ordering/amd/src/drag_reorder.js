@@ -147,23 +147,39 @@ export default class DragReorder {
 
         this.originalOrder = this.getCurrentOrder();
 
-        Templates.renderForPromise('qtype_ordering/proxyhtml', {
+        const width = this.itemDragging.outerWidth();
+        const height = this.itemDragging.outerHeight();
+        const context = {
             itemHtml: this.itemDragging.html(),
             itemClassName: this.itemDragging.attr('class'),
             listClassName: this.orderList.classList.toString(),
-            proxyStyles: [
-                `width: ${this.itemDragging.outerWidth()}px;`,
-                `height: ${this.itemDragging.outerHeight()}px;`,
-            ].join(' '),
-        }).then(({html, js}) => {
-            this.proxy = $(Templates.appendNodeContents(document.body, html, js)[0]);
-            this.proxy.css(this.itemDragging.offset());
+            proxyStyles: `width: ${width}px; height: ${height}px;`,
+        };
 
-            this.itemDragging.addClass(this.config.itemMovingClass);
+        // Start the drag now, while handling this mousedown or touchstart. The proxy content comes from a
+        // template, which may have to be fetched from the server first. If the drag only started once that
+        // was done, a quick drag would be over before it began: the item would not move, and the proxy would
+        // then follow the pointer with no button pressed. So the proxy starts as an empty box of the right
+        // size and position, and is filled in when the template is ready.
+        const proxy = $(document.createElement('div'))
+            .addClass('que ordering dragproxy')
+            .css({position: 'absolute', width: `${width}px`, height: `${height}px`})
+            .appendTo(document.body);
+        proxy.css(this.itemDragging.offset());
+        this.proxy = proxy;
+        this.itemDragging.addClass(this.config.itemMovingClass);
+        drag.start(e, proxy, this.dragMove.bind(this), this.dragEnd.bind(this));
 
+        Templates.renderForPromise('qtype_ordering/proxyhtml', context).then(({html, js}) => {
+            if (this.proxy !== proxy) {
+                // The drag has already finished.
+                return;
+            }
+            const rendered = document.createElement('div');
+            rendered.innerHTML = html;
+            Templates.replaceNodeContents(proxy, rendered.querySelector('.dragproxy').innerHTML, js);
             this.updateProxy();
-            // Start drag.
-            drag.start(e, this.proxy, this.dragMove.bind(this), this.dragEnd.bind(this));
+            return;
         }).catch(Notification.exception);
     }
 
