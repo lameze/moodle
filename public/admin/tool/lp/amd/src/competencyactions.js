@@ -316,12 +316,16 @@ define(['jquery',
      * @method reloadPage
      */
     var reloadPage = function(context) {
+        // Hold Behat until the new page is in place. The render's own pending
+        // key is released before the .done() callbacks run.
+        var pendingPromise = new Pending('tool_lp/competencyactions:reloadPage');
         templates.render('tool_lp/manage_competencies_page', context)
             .done(function(newhtml, newjs) {
                 $('[data-region="managecompetencies"]').replaceWith(newhtml);
                 templates.runTemplateJS(newjs);
             })
-           .fail(notification.exception);
+            .fail(notification.exception)
+            .always(pendingPromise.resolve);
     };
 
     /**
