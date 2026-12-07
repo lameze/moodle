@@ -31,7 +31,7 @@ Feature: Given we have opted to search for a grade item, Lets find and search th
     And I click on "Test assignment two" in the "Search items" search combo box
     # The search input remains in the field on reload this is in keeping with other search implementations.
     And I click on ".gradesearchwidget" "css_element"
-    And the field "Search items" matches value "two"
+    And the field "Search items" matches value "Test assignment two"
     Then I set the field "Search items" to "Turtle"
     And I should see "No results for \"Turtle\""
 

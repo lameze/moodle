@@ -186,7 +186,7 @@ export default class GradeItemSearch extends search_combobox {
             }
             // User has given something for us to filter against.
             await this.filterrenderpipe();
-        }, 300));
+        }, 300, {pending: true}));
     }
 
     /**
