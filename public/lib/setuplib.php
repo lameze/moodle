@@ -1585,8 +1585,11 @@ function make_localcache_directory($directory, $exceptiononerror = true) {
     }
     $timestampfile = "$CFG->localcachedir/.lastpurged";
 
+    // Stamp the file with PHP's clock, not the filesystem's: it is compared with $CFG->localcachedirpurged,
+    // which comes from time(). Many filesystems take file times from a coarser kernel clock that lags
+    // time() by a few milliseconds, so a plain touch() just after a second boundary records the previous second.
     if (!file_exists($timestampfile)) {
-        touch($timestampfile);
+        touch($timestampfile, time());
         @chmod($timestampfile, $CFG->filepermissions);
 
     } else if (filemtime($timestampfile) <  $CFG->localcachedirpurged) {
@@ -1595,7 +1598,7 @@ function make_localcache_directory($directory, $exceptiononerror = true) {
         if ($CFG->localcachedir !== "$CFG->dataroot/localcache") {
             protect_directory($CFG->localcachedir);
         }
-        touch($timestampfile);
+        touch($timestampfile, time());
         @chmod($timestampfile, $CFG->filepermissions);
         clearstatcache();
 
