@@ -687,27 +687,30 @@ export default class Renderer {
         const iconTemplate = this.iconSystem.getTemplateName();
 
         const pendingPromise = new Pending('core/templates:doRender');
-        const [templateSource] = await Promise.all([
-            templateSourcePromise,
-            Renderer.getLoader().getTemplate(iconTemplate, themeName),
-        ]);
+        try {
+            const [templateSource] = await Promise.all([
+                templateSourcePromise,
+                Renderer.getLoader().getTemplate(iconTemplate, themeName),
+            ]);
 
-        // Clone context object to avoid manipulating the original context object.
-        const templateContext = {...context};
-        this.addHelpers(templateContext, themeName);
+            // Clone context object to avoid manipulating the original context object.
+            const templateContext = {...context};
+            this.addHelpers(templateContext, themeName);
 
-        // Render the template.
-        const renderedContent = await mustache.render(
-            templateSource,
-            templateContext,
-            // Note: The third parameter is a function that will be called to process partials.
-            (partialName) => Renderer.getLoader().partialHelper(partialName, themeName),
-        );
+            // Render the template.
+            const renderedContent = await mustache.render(
+                templateSource,
+                templateContext,
+                // Note: The third parameter is a function that will be called to process partials.
+                (partialName) => Renderer.getLoader().partialHelper(partialName, themeName),
+            );
 
-        const {html, js} = await this.processRenderedContent(renderedContent);
-
-        pendingPromise.resolve();
-        return {html, js};
+            return await this.processRenderedContent(renderedContent);
+        } finally {
+            // Resolve on failure too (e.g. a template or string request that errors), so the
+            // pending key is not left behind. The caller still gets the rejection.
+            pendingPromise.resolve();
+        }
     }
 
     /**
