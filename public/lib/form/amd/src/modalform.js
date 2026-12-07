@@ -412,8 +412,8 @@ export default class ModalForm {
         .catch(exception => {
             this.enableButtons();
             this.onSubmitError(exception);
+            pendingPromise.resolve();
         });
-        pendingPromise.resolve();
     }
 
     /**
