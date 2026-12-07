@@ -47,7 +47,7 @@ Feature: Group searching functionality within the user report.
     And I click on "Tutor group" in the "Search groups" search combo box
     # The search input remains in the field on reload this is in keeping with other search implementations.
     And I click on ".groupsearchwidget" "css_element"
-    And the field "Search groups" matches value "tutor"
+    And the field "Search groups" matches value "Tutor group"
     Then I set the field "Search groups" to "Turtle"
     And I should see "No results for \"Turtle\""
 
