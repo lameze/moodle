@@ -83,7 +83,9 @@ Feature: Course index depending on role
     And the "aria-label" attribute of "#courseindex" "css_element" should contain "Course index"
     # cat.semantics is the narrowest tag carrying landmark-unique and heading-order
     # without pulling in the best-practice region rule (tagged cat.keyboard).
-    And the page should meet accessibility standards with "cat.semantics" extra tests
+    # Scoped to the drawer because on 5.2 the primary and secondary navigation
+    # landmarks are still unnamed, so a page-wide landmark-unique check fails on them.
+    And the "theme_boost-drawers-courseindex" "region" should meet accessibility standards with "cat.semantics" extra tests
 
   @javascript
   Scenario: Course index as a teacher
