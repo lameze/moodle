@@ -25,6 +25,7 @@ define(
     'jquery',
     'core/custom_interaction_events',
     'core/notification',
+    'core/pending',
     'core/pubsub',
     'core/str',
     'core/templates',
@@ -35,6 +36,7 @@ function(
     $,
     CustomEvents,
     Notification,
+    Pending,
     PubSub,
     Str,
     Templates,
@@ -828,6 +830,9 @@ function(
      */
     var search = function(header, body, searchText, usersLimit, usersOffset, messagesLimit, messagesOffset) {
         var loggedInUserId = getLoggedInUserId(body);
+        // Keep the page marked as busy until the results are shown again. Without this the results are
+        // already in the DOM, but still hidden, once the last web service and render promises are done.
+        var pendingPromise = new Pending('core_message/message_drawer_view_search:search');
         startLoading(header, body);
         clearAllSearchResults(body);
 
@@ -861,7 +866,12 @@ function(
                 }
             }
 
+            pendingPromise.resolve();
             return;
+        })
+        .catch(function(error) {
+            pendingPromise.resolve();
+            throw error;
         });
     };
 
