@@ -23,6 +23,7 @@
 
 import ModalForm from 'core_form/modalform';
 import Notification from 'core/notification';
+import Pending from 'core/pending';
 import {getString} from 'core/str';
 
 const selectors = {
@@ -55,6 +56,8 @@ export const init = () => {
         // Show a toast notification when the form is submitted.
         modalForm.addEventListener(modalForm.events.FORM_SUBMITTED, event => {
             if (event.detail.result) {
+                // Keep Behat waiting until the reload has replaced this page. The key is discarded with the page.
+                new Pending('mod_data/saveaspreset:reload');
                 window.location.reload();
             } else {
                 Notification.addNotification({
