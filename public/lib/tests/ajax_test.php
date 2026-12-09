@@ -83,6 +83,8 @@ final class ajax_test extends \advanced_testcase {
             $this->expectException('coding_exception');
             ajax::check_captured_output();
         } else {
+            // The unexpected output is logged via error_log().
+            $this->expectErrorLog();
             $result = ajax::check_captured_output();
             $this->assertEquals($content, $result);
         }
