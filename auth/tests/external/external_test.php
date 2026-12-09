@@ -184,6 +184,8 @@ final class external_test extends externallib_advanced_testcase {
 
         set_config('protectusernames', 0);
         $_SERVER['HTTP_USER_AGENT'] = 'no browser'; // Hack around missing user agent in CLI scripts.
+        // The failed login attempt is logged via error_log().
+        $this->expectErrorLog();
         $this->expectException('\moodle_exception');
         $this->expectExceptionMessage('error/invalidlogin');
         $result = core_auth_external::resend_confirmation_email('abc', $password);
@@ -208,6 +210,8 @@ final class external_test extends externallib_advanced_testcase {
 
         set_config('protectusernames', 0);
         $_SERVER['HTTP_USER_AGENT'] = 'no browser'; // Hack around missing user agent in CLI scripts.
+        // The failed login attempt is logged via error_log().
+        $this->expectErrorLog();
         $this->expectException('\moodle_exception');
         $this->expectExceptionMessage('error/invalidlogin');
         $result = core_auth_external::resend_confirmation_email($username, 'abc');

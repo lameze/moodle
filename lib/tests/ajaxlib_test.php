@@ -74,6 +74,8 @@ final class ajaxlib_test extends \advanced_testcase {
             $this->expectException('coding_exception');
             ajax_check_captured_output();
         } else {
+            // The unexpected output is logged via error_log().
+            $this->expectErrorLog();
             $result = ajax_check_captured_output();
             $this->assertEquals($result, $content);
         }
