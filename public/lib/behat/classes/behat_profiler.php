@@ -19,8 +19,9 @@
 /**
  * Records where time goes during a Behat run.
  *
- * Disabled unless BEHAT_PROFILE_DIR is defined in config.php. When enabled, one JSON line is
- * appended per scenario to BEHAT_PROFILE_DIR/profile-run<N>-<pid>.jsonl, holding:
+ * Disabled unless $CFG->behat_profile_dir is set, in config.php or, on CI, through the
+ * MOODLE_CONFIG job parameter. When enabled, one JSON line is appended per scenario to
+ * <behat_profile_dir>/profile-run<N>-<pid>.jsonl, holding:
  *
  *  - the time spent in each per-scenario setup and teardown phase (browser stop and start,
  *    data reset, window resize, first page load);
@@ -53,7 +54,8 @@ class behat_profiler {
      * @return bool
      */
     public static function enabled(): bool {
-        return defined('BEHAT_PROFILE_DIR') && BEHAT_PROFILE_DIR;
+        global $CFG;
+        return !empty($CFG->behat_profile_dir);
     }
 
     /**
@@ -204,8 +206,9 @@ class behat_profiler {
      * @return string
      */
     protected static function file(): string {
+        global $CFG;
         if (self::$file === null) {
-            $dir = rtrim(BEHAT_PROFILE_DIR, '/');
+            $dir = rtrim($CFG->behat_profile_dir, '/');
             if (!is_dir($dir)) {
                 @mkdir($dir, 0777, true);
             }

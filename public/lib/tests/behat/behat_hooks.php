@@ -308,7 +308,7 @@ EOF;
     }
 
     /**
-     * Start profiling the scenario, if BEHAT_PROFILE_DIR is defined.
+     * Start profiling the scenario, if $CFG->behat_profile_dir is set.
      *
      * This must be the first BeforeScenario hook.
      *
@@ -700,7 +700,7 @@ EOF;
     }
 
     /**
-     * Finish profiling the step, if BEHAT_PROFILE_DIR is defined.
+     * Finish profiling the step, if $CFG->behat_profile_dir is set.
      *
      * This must be the last AfterStep hook.
      *
@@ -741,7 +741,7 @@ EOF;
     }
 
     /**
-     * Finish profiling the scenario and save it, if BEHAT_PROFILE_DIR is defined.
+     * Finish profiling the scenario and save it, if $CFG->behat_profile_dir is set.
      *
      * This must be the last AfterScenario hook.
      *
