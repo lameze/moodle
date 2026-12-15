@@ -19,6 +19,7 @@ declare(strict_types=1);
 // NOTE: no MOODLE_INTERNAL test here, this file may be required by behat before including /config.php.
 require_once(__DIR__ . '/../../../../lib/behat/behat_base.php');
 
+use Behat\Mink\Exception\ElementNotFoundException;
 use Behat\Mink\Exception\ExpectationException;
 
 /**
@@ -120,11 +121,16 @@ class behat_courseformat extends behat_base {
      * @throws ExpectationException
      */
     public function the_course_linear_navigation_should_not_be_visible(): void {
-        try {
-            $this->the_course_linear_navigation_should_be_visible();
-        } catch (ExpectationException $e) {
-            // All as expected.
-            return;
+        if ($this->running_javascript()) {
+            try {
+                $nodes = $this->find_all_for_negative_assertion('css', '.course-linear-navigation');
+            } catch (ElementNotFoundException $e) {
+                // Not on the page at all: as expected.
+                return;
+            }
+            if (!reset($nodes)->isVisible()) {
+                return;
+            }
         }
 
         throw new ExpectationException('The course linear navigation is visible', $this->getSession());

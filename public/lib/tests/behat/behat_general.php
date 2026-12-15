@@ -826,7 +826,7 @@ class behat_general extends behat_base {
         // Waiting less than self::get_timeout() as we already waited for the DOM to be ready and
         // all JS to be executed.
         try {
-            $nodes = $this->find_all('xpath', $xpath, false, false, self::get_reduced_timeout());
+            $nodes = $this->find_all_for_negative_assertion('xpath', $xpath);
         } catch (ElementNotFoundException $e) {
             // All ok.
             return;
@@ -958,7 +958,7 @@ class behat_general extends behat_base {
         // We should wait a while to ensure that the page is not still loading elements.
         // Giving preference to the reliability of the results rather than to the performance.
         try {
-            $nodes = $this->find_all('xpath', $xpath, false, $container, self::get_reduced_timeout());
+            $nodes = $this->find_all_for_negative_assertion('xpath', $xpath, false, $container);
         } catch (ElementNotFoundException $e) {
             // All ok.
             return;
@@ -1198,10 +1198,8 @@ EOF;
             // The exception does not really matter as we will catch it and will never "explode".
             $exception = new ElementNotFoundException($this->getSession(), $selectortype, null, $element);
 
-            // Using the spin method as we want a reduced timeout but there is no need for a 0.1 seconds interval
-            // because in the optimistic case we will timeout.
-            // If all goes good it will throw an ElementNotFoundExceptionn that we will catch.
-            $this->find($selectortype, $element, $exception, false, behat_base::get_reduced_timeout());
+            // If all goes good it will throw an ElementNotFoundException that we will catch.
+            $this->find_all_for_negative_assertion($selectortype, $element, $exception);
         } catch (ElementNotFoundException $e) {
             // We expect the element to not be found.
             return;
@@ -1406,7 +1404,7 @@ EOF;
         // catch it.
         try {
             // Looks for the requested node inside the container node.
-            $this->find($selectortype, $element, false, $containernode, behat_base::get_reduced_timeout());
+            $this->find_all_for_negative_assertion($selectortype, $element, false, $containernode);
         } catch (ElementNotFoundException $e) {
             // We expect the element to not be found.
             return;

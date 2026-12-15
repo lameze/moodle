@@ -40,6 +40,7 @@ use Facebook\WebDriver\WebDriverElement;
 
 require_once(__DIR__ . '/component_named_replacement.php');
 require_once(__DIR__ . '/component_named_selector.php');
+require_once(__DIR__ . '/behat_profiler.php');
 
 // Alias the Facebook\WebDriver\WebDriverKeys class to behat_keys for better b/c with the older Instaclick driver.
 class_alias('Facebook\WebDriver\WebDriverKeys', 'behat_keys');
@@ -161,6 +162,58 @@ trait behat_session_trait {
             $exception,
             $microsleep
         );
+    }
+
+    /**
+     * Find all matching elements, for a step that passes when there are none.
+     *
+     * Negative assertions ("should not see", "should not exist") used to look for the element with
+     * the reduced timeout, so when it was correctly absent the step always waited the whole timeout
+     * before passing. The wait only guards against an element appearing late: an element that is
+     * already there is found at once. Behat has already waited for pending JavaScript before the
+     * step runs, so by default a single look is enough.
+     *
+     * $CFG->behat_negative_check chooses the behaviour in JavaScript sessions:
+     *  - 'wait': look for up to the reduced timeout (the old behaviour);
+     *  - 'fast': look once;
+     *  - 'shadow': look once and, when nothing is found, look again for up to the reduced timeout,
+     *    recording in the Behat profile anything that only turns up late. Results are the same as
+     *    'wait'; this measures what 'fast' would miss.
+     *
+     * Without JavaScript there is nothing to wait for, so this always looks once.
+     *
+     * @param string $selector The selector type (css, xpath, named...)
+     * @param mixed $locator It depends on the $selector, can be the xpath, a name, a css locator...
+     * @param Exception|false $exception The exception to throw when nothing is found
+     * @param NodeElement|false $container Restrict the search to just children of the specified container
+     * @return NodeElement[] The matching elements
+     * @throws ElementNotFoundException When nothing matches (or $exception, if given)
+     */
+    protected function find_all_for_negative_assertion($selector, $locator, $exception = false, $container = false): array {
+        global $CFG;
+
+        $mode = $CFG->behat_negative_check ?? 'wait';
+        if (!$this->running_javascript() || !in_array($mode, ['fast', 'shadow'])) {
+            return $this->find_all($selector, $locator, $exception, $container, self::get_reduced_timeout());
+        }
+
+        try {
+            return $this->find_all($selector, $locator, $exception, $container, 0);
+        } catch (ElementNotFoundException $e) {
+            if ($mode !== 'shadow') {
+                throw $e;
+            }
+        }
+
+        // Shadow mode: nothing on the first look, so do the old wait and record anything it finds.
+        $start = microtime(true);
+        $nodes = $this->find_all($selector, $locator, $exception, $container, self::get_reduced_timeout());
+        behat_profiler::note('negative_late', [
+            'selector' => is_string($selector) ? $selector : gettype($selector),
+            'locator' => mb_substr(is_string($locator) ? $locator : json_encode($locator), 0, 200),
+            'after' => round(microtime(true) - $start, 3),
+        ]);
+        return $nodes;
     }
 
     /**

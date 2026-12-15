@@ -161,6 +161,19 @@ class behat_profiler {
     }
 
     /**
+     * Attach a note to the current step, such as something a step definition noticed.
+     *
+     * @param string $type What kind of note it is
+     * @param array $data Details
+     */
+    public static function note(string $type, array $data): void {
+        if (self::$step === null) {
+            return;
+        }
+        self::$step['notes'][] = ['type' => $type] + $data;
+    }
+
+    /**
      * Finish recording a step. Call from the last AfterStep hook.
      */
     public static function step_stop(): void {
