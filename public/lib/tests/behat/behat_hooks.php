@@ -28,6 +28,7 @@
 // NOTE: no MOODLE_INTERNAL test here, this file may be required by behat before including /config.php.
 
 require_once(__DIR__ . '/../../behat/behat_base.php');
+require_once(__DIR__ . '/../../behat/classes/behat_profiler.php');
 
 use Behat\Testwork\Hook\Scope\BeforeSuiteScope,
     Behat\Testwork\Hook\Scope\AfterSuiteScope,
@@ -284,12 +285,14 @@ EOF;
      * Helper function to restart the Mink session.
      */
     protected function restart_session(): void {
+        behat_profiler::start('start_session');
         $session = $this->getSession();
         if ($session->isStarted()) {
             $session->restart();
         } else {
             $this->start_session();
         }
+        behat_profiler::stop('start_session');
         if ($this->running_javascript() && $this->getSession()->getDriver()->getWebDriverSessionId() === 'session') {
             throw new DriverException('Unable to create a valid session');
         }
@@ -302,6 +305,24 @@ EOF;
         $this->getSession()->start();
 
         $this->set_test_timeout_factor(1);
+    }
+
+    /**
+     * Start profiling the scenario, if BEHAT_PROFILE_DIR is defined.
+     *
+     * This must be the first BeforeScenario hook.
+     *
+     * @BeforeScenario
+     * @param BeforeScenarioScope $scope scope passed by event fired before scenario.
+     */
+    public function profile_scenario_start(BeforeScenarioScope $scope): void {
+        $tags = array_merge($scope->getFeature()->getTags(), $scope->getScenario()->getTags());
+        behat_profiler::scenario_start(
+            $scope->getFeature()->getFile(),
+            $scope->getScenario()->getLine(),
+            (string) $scope->getScenario()->getTitle(),
+            in_array('javascript', $tags),
+        );
     }
 
     /**
@@ -441,7 +462,9 @@ EOF;
         // running ajax. This will be investigated in another issue.
         $errorlevel = error_reporting();
         error_reporting($errorlevel & ~E_NOTICE & ~E_WARNING);
+        behat_profiler::start('reset_all_data');
         behat_util::reset_all_data();
+        behat_profiler::stop('reset_all_data');
         error_reporting($errorlevel);
 
         if ($this->running_javascript()) {
@@ -477,7 +500,9 @@ EOF;
         }
 
         // Run all test with medium (1024x768) screen size, to avoid responsive problems.
+        behat_profiler::start('resize_window');
         $this->resize_window('medium');
+        behat_profiler::stop('resize_window');
     }
 
     /**
@@ -511,7 +536,9 @@ EOF;
             // Again, this would be better in the BeforeSuite hook, but that does not have access to the selectors in
             // order to perform the necessary searches.
             $session = $this->getSession();
+            behat_profiler::start('visit_root');
             $this->execute('behat_general::i_visit', ['/']);
+            behat_profiler::stop('visit_root');
 
             // Checking that the root path is a Moodle test site.
             if (self::is_first_scenario()) {
@@ -527,6 +554,9 @@ EOF;
             }
             $this->scenariorunning = true;
         }
+
+        // Started here rather than first, so the step 0 page load above counts towards the scenario.
+        behat_profiler::step_start($scope->getStep()->getText(), $scope->getStep()->getLine());
     }
 
     /**
@@ -573,11 +603,13 @@ EOF;
 
         // Only run if JS.
         if ($this->running_javascript()) {
+            behat_profiler::start('wait_before');
             try {
                 $this->wait_for_pending_js();
             } catch (Exception $e) {
                 self::$currentstepexception = $e;
             }
+            behat_profiler::stop('wait_before');
         }
     }
 
@@ -598,6 +630,12 @@ EOF;
      */
     public function after_step_javascript(AfterStepScope $scope) {
         global $CFG, $DB;
+
+        $result = $scope->getTestResult();
+        behat_profiler::step_body_stop(
+            $result instanceof \Behat\Behat\Tester\Result\DefinedStepResult ? $result->getStepDefinition()?->getPath() : null,
+            $result->getResultCode(),
+        );
 
         // If step is undefined then throw exception, to get failed exit code.
         if ($scope->getTestResult()->getResultCode() === Behat\Behat\Tester\Result\StepResult::UNDEFINED) {
@@ -640,6 +678,7 @@ EOF;
             return;
         }
 
+        behat_profiler::start('wait_after');
         try {
             $this->wait_for_pending_js();
             self::$currentstepexception = null;
@@ -657,6 +696,19 @@ EOF;
         } catch (Exception $e) {
             self::$currentstepexception = $e;
         }
+        behat_profiler::stop('wait_after');
+    }
+
+    /**
+     * Finish profiling the step, if BEHAT_PROFILE_DIR is defined.
+     *
+     * This must be the last AfterStep hook.
+     *
+     * @param AfterStepScope $scope scope passed by event fired after step.
+     * @AfterStep
+     */
+    public function profile_step_stop(AfterStepScope $scope): void {
+        behat_profiler::step_stop();
     }
 
     /**
@@ -666,6 +718,7 @@ EOF;
      * @AfterScenario
      */
     public function reset_webdriver_between_scenarios(AfterScenarioScope $scope) {
+        behat_profiler::start('stop_session');
         try {
             $this->getSession()->stop();
         } catch (Exception $e) {
@@ -684,6 +737,19 @@ EOF;
                 format_backtrace($e->getTrace(), true)
             ));
         }
+        behat_profiler::stop('stop_session');
+    }
+
+    /**
+     * Finish profiling the scenario and save it, if BEHAT_PROFILE_DIR is defined.
+     *
+     * This must be the last AfterScenario hook.
+     *
+     * @param AfterScenarioScope $scope scope passed by event fired after scenario.
+     * @AfterScenario
+     */
+    public function profile_scenario_stop(AfterScenarioScope $scope): void {
+        behat_profiler::scenario_stop($scope->getTestResult()->getResultCode());
     }
 
     /**
@@ -874,6 +940,7 @@ EOF;
      */
     public function first_step_setup_complete(BeforeStepScope $scope): void {
         self::$initprocessesfinished = true;
+        behat_profiler::step_body_start();
     }
 
     /**
