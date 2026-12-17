@@ -56,6 +56,7 @@ Feature: Access the communication configuration page
       | communication_matrixroomname | Matrix room  |
       | matrixroomtopic              | Matrix topic |
     And I click on "Save changes" "button"
+    And I should see "Your Matrix room will be ready soon."
     And I navigate to "Communication" in current page administration
     Then the field "Room name" matches value "Matrix room"
     And the field "Room topic" matches value "Matrix topic"
@@ -69,6 +70,7 @@ Feature: Access the communication configuration page
       | communication_customlinkroomname | Custom link room   |
       | customlinkurl                    | https://moodle.org |
     And I click on "Save changes" "button"
+    And I should see "Your Custom link room is ready."
     And I navigate to "Communication" in current page administration
     And the field "Room name" matches value "Custom link room"
     And the field "Custom link URL" matches value "https://moodle.org"
@@ -92,15 +94,18 @@ Feature: Access the communication configuration page
       | selectedcommunication        | communication_matrix |
     And I wait to be redirected
     And I click on "Save changes" "button"
+    And I should see "Your Matrix room will be ready soon."
     And I am on "Test course" course homepage with editing mode on
     And I navigate to "Settings" in current page administration
     And I set the following fields to these values:
       | Group mode | Separate groups |
     And I press "Save and display"
+    And I should see "New section"
     And I navigate to "Communication" in current page administration
     And the field "Room name" matches value "Matrix room"
     And the field "Room topic" matches value "Matrix topic"
     And I press "Cancel"
+    And I should see "New section"
     And I navigate to "Settings" in current page administration
     And I set the following fields to these values:
       | Group mode | Visible groups |
@@ -122,11 +127,13 @@ Feature: Access the communication configuration page
       | communication_matrixroomname | Matrix room  |
       | matrixroomtopic              | Matrix topic |
     And I click on "Save changes" "button"
+    And I should see "Your Matrix room will be ready soon."
     And I navigate to "Communication" in current page administration
     Then the field "Room name" matches value "Matrix room"
     And the field "Room topic" matches value "Matrix topic"
     And I set the following fields to these values:
       | communication_matrixroomname | |
     And I click on "Save changes" "button"
+    And I should see "Your Matrix room will be ready soon."
     And I navigate to "Communication" in current page administration
     And the field "Room name" matches value "Test course"
